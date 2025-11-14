@@ -77,13 +77,23 @@ export default function Home() {
           <form onSubmit={handleSubmit} className="space-y-6" aria-busy={loading}>
             {/* Input for ingredients */}
             <div className="flex flex-col gap-2">
-              <Input
-                placeholder="Type an ingredient and press Enter"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={handleKeyDown}
-                className="rounded-lg shadow-md border-gray-300 focus:ring-2 focus:ring-pink-300 focus:border-pink-300 transition"
-              />
+              <div className="flex gap-2">
+                <Input
+                  placeholder="Type an ingredient"
+                  value={inputValue}
+                  onChange={(e) => setInputValue(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  className="flex-1 rounded-lg shadow-md border-gray-300 focus:ring-2 focus:ring-pink-300 focus:border-pink-300 transition"
+                />
+                <Button
+                  type="button"
+                  onClick={() => handleAddIngredient(inputValue)}
+                  disabled={!inputValue.trim()}
+                  className="bg-pink-500 text-white hover:bg-pink-600 transition rounded-lg px-4"
+                >
+                  Add
+                </Button>
+              </div>
 
               {/* Tags container */}
               <div className="flex flex-wrap gap-2 mt-2">
