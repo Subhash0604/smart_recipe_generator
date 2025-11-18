@@ -56,7 +56,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-gradient-to-b from-indigo-50 via-pink-50 to-yellow-50 flex flex-col items-center px-6 py-12">
-      {/* Header */}
+      
       <div className="text-center max-w-3xl mb-16">
         <h1 className="text-6xl font-extrabold text-indigo-900 mb-4 tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500">
           RecipeAI
@@ -66,7 +66,7 @@ export default function Home() {
         </p>
       </div>
 
-      {/* Form */}
+ 
       <Card className="w-full max-w-3xl mb-16 bg-white/90 backdrop-blur-lg shadow-2xl rounded-3xl p-8 border border-white/30">
         <CardHeader>
           <CardTitle className="text-2xl font-semibold text-indigo-700">
@@ -75,7 +75,7 @@ export default function Home() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-6" aria-busy={loading}>
-            {/* Input for ingredients */}
+             
             <div className="flex flex-col gap-2">
               <div className="flex gap-2">
                 <Input
@@ -95,7 +95,7 @@ export default function Home() {
                 </Button>
               </div>
 
-              {/* Tags container */}
+             
               <div className="flex flex-wrap gap-2 mt-2">
                 {ingredients.map((ing, index) => (
                   <div
@@ -115,7 +115,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Cook time */}
+             
             <div className="flex items-center gap-4">
               <Label htmlFor="cookTime" className="text-gray-700 font-medium">
                 Cook Time (minutes)
@@ -130,7 +130,7 @@ export default function Home() {
               />
             </div>
 
-            {/* Submit */}
+       
             <Button
               type="submit"
               disabled={ingredients.length === 0 || !cookTime || loading}
@@ -142,7 +142,7 @@ export default function Home() {
         </CardContent>
       </Card>
 
-      {/* Recipes */}
+   
       {recipes.length > 0 && (
         <div className="w-full max-w-6xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {recipes.map((recipe, index) => (
